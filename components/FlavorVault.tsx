@@ -8,7 +8,7 @@ import { BarCategory } from "@/types/menu";
 type FilterOption = "All" | "This Week" | BarCategory;
 
 const FILTER_TABS: { label: string; value: FilterOption }[] = [
-  { label: "All Bars (23)", value: "All" },
+  { label: "All Bars (26)", value: "All" },
   { label: "This Week's Drop", value: "This Week" },
   { label: "Brownies", value: "Brownies" },
   { label: "Blondies & Cookie Bars", value: "Blondies & Cookie Bars" },
@@ -70,6 +70,46 @@ export default function FlavorVault() {
       </div>
 
       {/* ==========================================
+          THE BEAST BAR SPOTLIGHT BANNER
+      ========================================== */}
+      {(activeFilter === "All" || activeFilter === "Blondies & Cookie Bars") && (
+        <section className="bg-fudge text-buttercream rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm border border-fudge">
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="bg-pistachio text-fudge text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">
+                Signature Build-Your-Own
+              </span>
+              <span className="text-xs font-bold uppercase tracking-wider text-pistachio">
+                7.0 oz &bull; $7.50
+              </span>
+            </div>
+
+            <h2 className="font-rounded font-black text-2xl sm:text-3xl uppercase tracking-tight">
+              The Beast Bar Sandwich
+            </h2>
+
+            <p className="text-xs sm:text-sm text-buttercream/80 leading-relaxed">
+              Stack any two thin-baked cookie or brownie slabs (matching or
+              mix-and-match) around a thick, shelf-stable center—choose from{" "}
+              <strong className="text-buttercream">
+                Whipped Vanilla-Almond Buttercream, Biscoff Cookie Butter,
+                Peanut Butter Fudge, or Salted Caramel
+              </strong>
+              .
+            </p>
+          </div>
+
+          <Link
+            href="/order"
+            className="bg-pistachio text-fudge font-black text-xs uppercase tracking-wider px-6 py-3.5 rounded-full hover:bg-pistachio/90 transition-colors shrink-0"
+          >
+            Customize in Box &rarr;
+          </Link>
+        </section>
+      )}
+
+
+      {/* ==========================================
           FILTERED FLAVOR CARDS GRID
       ========================================== */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -83,26 +123,34 @@ export default function FlavorVault() {
             }`}
           >
             <div className="space-y-4">
-              {/* Status Badge Row */}
-              <div className="flex items-center justify-between gap-2">
-                {bar.inWeeklyDrop ? (
-                  <span className="bg-pistachio text-fudge text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">
-                    In This Week&apos;s Drop
-                  </span>
-                ) : bar.phase === 2 ? (
-                  <span className="bg-fudge text-pistachio text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
-                    Phase 2 &bull; Coming Soon
-                  </span>
-                ) : (
-                  <span className="bg-buttercream text-fudge/65 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
-                    Vault Rotation
-                  </span>
-                )}
+                            {/* Status Badge Row */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {bar.isCustomizable && (
+                    <span className="bg-fudge text-buttercream text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">
+                      Build Your Own
+                    </span>
+                  )}
+                  {bar.inWeeklyDrop ? (
+                    <span className="bg-pistachio text-fudge text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">
+                      In This Week&apos;s Drop
+                    </span>
+                  ) : bar.phase === 2 ? (
+                    <span className="bg-fudge text-pistachio text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                      Phase 2 &bull; Coming Soon
+                    </span>
+                  ) : (
+                    <span className="bg-buttercream text-fudge/65 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                      Vault Rotation
+                    </span>
+                  )}
+                </div>
 
                 <span className="text-xs font-bold text-fudge/55">
                   {bar.weightOz}
                 </span>
               </div>
+
 
               {/* Title & Description */}
               <div className="space-y-2">

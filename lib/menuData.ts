@@ -269,6 +269,37 @@ export const MENU_BARS: DessertBar[] = [
     allergens: ["Dairy", "Eggs", "Gluten", "Tree Nuts"],
     accentColor: "pistachio",
   },
+  {
+    id: "heath-toffee-pb-cookie-bar",
+    name: "Heath Toffee Peanut Butter Cookie Bar",
+    category: "Blondies & Cookie Bars",
+    phase: 1,
+    inWeeklyDrop: false,
+    price: 6.5,
+    weightOz: "6.5 oz",
+    tagline: "Soft brown-sugar peanut butter cookie loaded with English toffee & chocolate.",
+    tastingNotes:
+      "Chewy, thick peanut butter cookie bar packed with crunchy Heath milk chocolate toffee bits and melted semi-sweet chocolate chips.",
+    layers: ["Brown-Sugar PB Cookie Base", "Crunchy English Toffee & Choc Chips"],
+    allergens: ["Dairy", "Eggs", "Gluten", "Peanuts", "Tree Nuts", "Soy"],
+    accentColor: "fudge",
+  },
+  {
+    id: "the-beast-bar",
+    name: "The Beast Bar (Customizable Sandwich)",
+    category: "Blondies & Cookie Bars",
+    phase: 1,
+    inWeeklyDrop: false,
+    isCustomizable: true,
+    price: 7.5,
+    weightOz: "7.0 oz",
+    tagline: "Two thick cookie or brownie slabs stacked with your choice of shelf-stable filling.",
+    tastingNotes:
+      "Build-your-own 2-inch tall dessert sandwich: pick matching or mix-and-match brownie, chocolate chip, or sugar cookie slabs filled with whipped vanilla-almond buttercream, Biscoff cookie butter, peanut butter fudge, or thick salted caramel.",
+    layers: ["Bottom Cookie/Brownie Slab", "Shelf-Stable Filling + Crunch", "Top Slab & Choc Corner Dip"],
+    allergens: ["Dairy", "Eggs", "Gluten", "Peanuts", "Tree Nuts", "Soy"],
+    accentColor: "pistachio",
+  },
 
   // ==========================================
   // PHASE 1: NO-BAKE CEREAL BARS (SHELF-STABLE)
@@ -304,6 +335,22 @@ export const MENU_BARS: DessertBar[] = [
     allergens: ["Dairy", "Peanuts", "Soy"],
     accentColor: "fudge",
   },
+  {
+    id: "no-bake-biscoff-white-choc",
+    name: "No-Bake Biscoff White Chocolate Bar",
+    category: "No-Bake Cereal Bars",
+    phase: 1,
+    inWeeklyDrop: false,
+    price: 6.5,
+    weightOz: "6.3 oz",
+    tagline: "Spiced Lotus Biscoff cookie butter crust under a white chocolate cap.",
+    tastingNotes:
+      "Thick, melt-in-your-mouth spiced Biscoff cookie crumble base topped with creamy white chocolate, Biscoff swirl, and crushed Lotus cookies.",
+    layers: ["Lotus Biscoff Cookie Butter Base", "White Chocolate & Biscoff Swirl", "Crushed Biscoff"],
+    allergens: ["Dairy", "Gluten", "Soy"],
+    accentColor: "buttercream",
+  },
+  
   // ==========================================
   // PHASE 2: CHILLED PASTRY & CHEESECAKE BARS (COMING SOON)
   // ==========================================

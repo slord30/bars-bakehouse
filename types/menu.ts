@@ -20,6 +20,7 @@ export interface DessertBar {
     category: string;
     phase: LaunchPhase; // 1 = Cottage Food Shelf-Stable, 2 = Commercial Kitchen / Coming Soon
     inWeeklyDrop: boolean; // True = active in this week's rotating drop box
+    isCustomizable?: boolean; // Highlights build-your-own sandwich bars like The Beast Bar
     price: number; // Single bar price
     weightOz: string; // Weight in ounces, e.g. "3.5 oz"
     tagline: string; // Short description of the bar
