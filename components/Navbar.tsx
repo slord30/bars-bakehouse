@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import LogoMark from "@/components/LogoMark";
 
 const NAV_LINKS = [
@@ -12,6 +13,9 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isOrderPage = pathname === "/order";
 
   return (
     <header className="sticky top-0 z-50 bg-buttercream/95 backdrop-blur-xs border-b border-fudge/15">
@@ -33,20 +37,33 @@ export default function Navbar() {
           <LogoMark size="sm" />
         </Link>
 
-        {/* Desktop Links (Hidden on Mobile) */}
+        {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-bold uppercase tracking-wider text-fudge hover:text-fudge/70 transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`text-sm font-bold uppercase tracking-wider transition-colors pb-1 ${
+                  isActive
+                    ? "text-fudge border-b-3 border-pistachio"
+                    : "text-fudge/75 hover:text-fudge"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <Link
             href="/order"
-            className="bg-fudge text-buttercream text-sm font-bold uppercase tracking-wider px-5 py-2.5 rounded-full hover:bg-fudge/90 transition-colors shadow-xs"
+            aria-current={isOrderPage ? "page" : undefined}
+            className={`text-sm font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors shadow-xs ${
+              isOrderPage
+                ? "bg-pistachio text-fudge ring-2 ring-fudge"
+                : "bg-fudge text-buttercream hover:bg-fudge/90"
+            }`}
           >
             Build Drop Box
           </Link>
@@ -57,7 +74,12 @@ export default function Navbar() {
           <Link
             href="/order"
             onClick={() => setMobileMenuOpen(false)}
-            className="bg-fudge text-buttercream text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-full hover:bg-fudge/90 transition-colors"
+            aria-current={isOrderPage ? "page" : undefined}
+            className={`text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-full transition-colors ${
+              isOrderPage
+                ? "bg-pistachio text-fudge ring-2 ring-fudge"
+                : "bg-fudge text-buttercream hover:bg-fudge/90"
+            }`}
           >
             Order
           </Link>
@@ -71,7 +93,6 @@ export default function Navbar() {
             className="p-2 rounded-xl border border-fudge/20 text-fudge hover:bg-white transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? (
-              /* Close (X) Icon */
               <svg
                 className="w-5 h-5"
                 fill="none"
@@ -86,7 +107,6 @@ export default function Navbar() {
                 />
               </svg>
             ) : (
-              /* Hamburger Icon */
               <svg
                 className="w-5 h-5"
                 fill="none"
@@ -111,25 +131,42 @@ export default function Navbar() {
           id="mobile-nav-drawer"
           className="md:hidden bg-buttercream border-t border-fudge/15 px-4 pt-4 pb-6 space-y-4 shadow-lg"
         >
-          <ul className="space-y-1">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 px-3 rounded-xl font-rounded font-black text-lg uppercase tracking-tight text-fudge hover:bg-white transition-colors"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="space-y-1.5">
+            {NAV_LINKS.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex items-center justify-between py-3 px-4 rounded-xl font-rounded font-black text-lg uppercase tracking-tight transition-colors ${
+                      isActive
+                        ? "bg-fudge text-buttercream"
+                        : "text-fudge hover:bg-white"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span className="text-[10px] font-bold uppercase tracking-widest bg-pistachio text-fudge px-2.5 py-0.5 rounded-full">
+                        Current
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="pt-2 border-t border-fudge/10 space-y-3">
             <Link
               href="/order"
               onClick={() => setMobileMenuOpen(false)}
-              className="block w-full text-center bg-fudge text-buttercream font-black text-sm uppercase tracking-wider py-3.5 rounded-full hover:bg-fudge/90 transition-colors"
+              className={`block w-full text-center font-black text-sm uppercase tracking-wider py-3.5 rounded-full transition-colors ${
+                isOrderPage
+                  ? "bg-pistachio text-fudge ring-2 ring-fudge"
+                  : "bg-fudge text-buttercream hover:bg-fudge/90"
+              }`}
             >
               Build a 4-Pack or 6-Pack Box
             </Link>
