@@ -289,7 +289,7 @@ export const MENU_BARS: DessertBar[] = [
     name: "The Beast Bar (Customizable Sandwich)",
     category: "Blondies & Cookie Bars",
     phase: 1,
-    inWeeklyDrop: false,
+    inWeeklyDrop: true,
     isCustomizable: true,
     price: 7.5,
     weightOz: "7.0 oz",
