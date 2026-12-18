@@ -14,6 +14,20 @@ const PICKUP_WINDOWS = [
   "Saturday • 9:00 AM – 1:00 PM (The Woodlands Farmers Market)",
 ];
 
+const BEAST_SLABS = [
+  "Fudgy Brownie Slab",
+  "Chocolate Chip Cookie Slab",
+  "Vanilla-Almond Sugar Cookie Slab",
+  "Brown-Butter Blondie Slab",
+];
+
+const BEAST_FILLINGS = [
+  "Whipped Vanilla-Almond Buttercream",
+  "Biscoff Cookie Butter",
+  "Roasted Peanut Butter Fudge",
+  "Thick Salted Caramel",
+];
+
 export default function BoxBuilder() {
   const [boxSize, setBoxSize] = useState<BoxSize>(4);
   const [selectedBars, setSelectedBars] = useState<DessertBar[]>([]);
@@ -22,6 +36,11 @@ export default function BoxBuilder() {
   const [customerContact, setCustomerContact] = useState("");
   const [orderSubmitted, setOrderSubmitted] = useState(false);
   const [copiedNote, setCopiedNote] = useState(false);
+
+  // Beast Bar Customizer State
+  const [slabA, setSlabA] = useState<string>(BEAST_SLABS[0]);
+  const [slabB, setSlabB] = useState<string>(BEAST_SLABS[1]);
+  const [filling, setFilling] = useState<string>(BEAST_FILLINGS[0]);
 
   function handleBoxSizeChange(newSize: BoxSize) {
     setBoxSize(newSize);
@@ -35,6 +54,29 @@ export default function BoxBuilder() {
     if (selectedBars.length >= boxSize) return;
     setOrderSubmitted(false);
     setSelectedBars([...selectedBars, bar]);
+  }
+
+  function handleAddCustomBeastBar() {
+    if (selectedBars.length >= boxSize) return;
+    setOrderSubmitted(false);
+
+    const customBeastBar: DessertBar = {
+      id: `beast-bar-${Date.now()}`,
+      name: "The Beast Bar",
+      category: "Blondies & Cookie Bars",
+      phase: 1,
+      inWeeklyDrop: true,
+      isCustomizable: true,
+      price: 7.5,
+      weightOz: "7.0 oz",
+      tagline: `${slabA} + ${slabB} w/ ${filling}`,
+      tastingNotes: `Custom sandwich built with ${slabA}, ${filling}, and ${slabB}.`,
+      layers: [slabA, filling, slabB],
+      allergens: ["Dairy", "Eggs", "Gluten", "Peanuts", "Tree Nuts", "Soy"],
+      accentColor: "pistachio",
+    };
+
+    setSelectedBars([...selectedBars, customBeastBar]);
   }
 
   function handleRemoveSlot(indexToRemove: number) {
@@ -53,12 +95,16 @@ export default function BoxBuilder() {
     customerName.trim().length > 0 &&
     customerContact.trim().length > 0;
   const subtotal = selectedBars.reduce((sum, bar) => sum + bar.price, 0);
+  const bundleDiscount =
+    isBoxFull && boxSize === 4 ? 2.0 : isBoxFull && boxSize === 6 ? 4.0 : 0;
+  const finalTotal = Math.max(0, subtotal - bundleDiscount); 
 
-  // Build itemized Venmo payment note
-  const flavorList = selectedBars.map((b) => b.name).join(", ");
-  const venmoNote = `BARS Bakehouse - ${
-    boxSize === 1 ? "Single Bar" : `${boxSize}-Pack`
-  } (${flavorList}) | ${customerName.trim()} | ${pickupWindow}`;
+  const flavorList = selectedBars
+    .map((b) => (b.isCustomizable ? `${b.name} [${b.tagline}]` : b.name))
+    .join(", ");
+
+  const venmoNote = `BARS Bakehouse - ${boxSize === 1 ? "Single Bar" : `${boxSize}-Pack`
+    } (${flavorList}) | ${customerName.trim()} | ${pickupWindow}`;
 
   const venmoPayUrl = `https://venmo.com/${VENMO_HANDLE}`;
 
@@ -71,7 +117,7 @@ export default function BoxBuilder() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       {/* ==========================================
-          LEFT COLUMN: STEP 1 (BOX SIZE) & STEP 2 (FLAVORS)
+          LEFT COLUMN: STEP 1 (BOX SIZE) & STEP 2 (FLAVORS + BEAST BAR)
       ========================================== */}
       <div className="lg:col-span-7 space-y-10">
         {/* Step 1: Choose Box Size */}
@@ -93,21 +139,23 @@ export default function BoxBuilder() {
                   key={size}
                   type="button"
                   onClick={() => handleBoxSizeChange(size)}
-                  className={`p-4 rounded-2xl border-2 text-center transition-all cursor-pointer ${
-                    active
+                  className={`p-4 rounded-2xl border-2 text-center transition-all cursor-pointer ${active
                       ? "bg-fudge text-buttercream border-fudge shadow-sm"
                       : "bg-buttercream/60 text-fudge border-fudge/15 hover:border-fudge/40"
-                  }`}
+                    }`}
                 >
                   <p className="font-rounded font-black text-xl sm:text-2xl uppercase">
                     {size === 1 ? "Single" : `${size}-Pack`}
                   </p>
                   <p
-                    className={`text-xs mt-1 ${
-                      active ? "text-pistachio font-bold" : "text-fudge/65"
-                    }`}
+                    className={`text-xs mt-1 ${active ? "text-pistachio font-bold" : "text-fudge/65"
+                      }`}
                   >
-                    {size === 1 ? "Grab & Go" : `${size} Thick Bars`}
+                    {size === 1 
+                      ? "Grab & Go" 
+                      : size === 4
+                      ? "Save $2.00"
+                      : "Save $4.00"}
                   </p>
                 </button>
               );
@@ -131,6 +179,7 @@ export default function BoxBuilder() {
             </span>
           </div>
 
+          {/* Standard Weekly Drop Flavors */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {WEEKLY_DROP_BARS.map((bar) => {
               const countInBox = selectedBars.filter(
@@ -164,11 +213,10 @@ export default function BoxBuilder() {
                       type="button"
                       disabled={isBoxFull}
                       onClick={() => handleAddBar(bar)}
-                      className={`text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full transition-colors ${
-                        isBoxFull
+                      className={`text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full transition-colors ${isBoxFull
                           ? "bg-fudge/20 text-fudge/40 cursor-not-allowed"
                           : "bg-fudge text-buttercream hover:bg-fudge/85 cursor-pointer"
-                      }`}
+                        }`}
                     >
                       + Add Bar
                     </button>
@@ -176,6 +224,111 @@ export default function BoxBuilder() {
                 </div>
               );
             })}
+          </div>
+          {/* ==========================================
+              THE BEAST BAR SANDWICH CUSTOMIZER
+          ========================================== */}
+          <div className="bg-fudge text-buttercream rounded-2xl p-6 space-y-5 mt-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-buttercream/15 pb-4">
+              <div>
+                <span className="bg-pistachio text-fudge text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full">
+                  Build-Your-Own Sandwich &bull; 7.0 oz
+                </span>
+                <h3 className="font-rounded font-black text-2xl uppercase tracking-tight mt-1.5">
+                  Customize The Beast Bar
+                </h3>
+              </div>
+              <span className="font-rounded font-black text-xl text-pistachio">
+                $7.50
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {/* Slab A */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="beast-slab-a"
+                  className="block text-[11px] font-bold uppercase tracking-wider text-pistachio"
+                >
+                  1. Bottom Slab
+                </label>
+                <select
+                  id="beast-slab-a"
+                  value={slabA}
+                  onChange={(e) => setSlabA(e.target.value)}
+                  className="w-full bg-buttercream text-fudge rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pistachio"
+                >
+                  {BEAST_SLABS.map((slab) => (
+                    <option key={`a-${slab}`} value={slab}>
+                      {slab}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Shelf-Stable Filling */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="beast-filling"
+                  className="block text-[11px] font-bold uppercase tracking-wider text-pistachio"
+                >
+                  2. Center Filling
+                </label>
+                <select
+                  id="beast-filling"
+                  value={filling}
+                  onChange={(e) => setFilling(e.target.value)}
+                  className="w-full bg-buttercream text-fudge rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pistachio"
+                >
+                  {BEAST_FILLINGS.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Slab B */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="beast-slab-b"
+                  className="block text-[11px] font-bold uppercase tracking-wider text-pistachio"
+                >
+                  3. Top Slab
+                </label>
+                <select
+                  id="beast-slab-b"
+                  value={slabB}
+                  onChange={(e) => setSlabB(e.target.value)}
+                  className="w-full bg-buttercream text-fudge rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pistachio"
+                >
+                  {BEAST_SLABS.map((slab) => (
+                    <option key={`b-${slab}`} value={slab}>
+                      {slab}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-buttercream/15">
+              <p className="text-xs text-buttercream/85 leading-relaxed">
+                Stacking: <strong>{slabA}</strong> + <strong>{slabB}</strong>{" "}
+                with <strong>{filling}</strong>
+              </p>
+
+              <button
+                type="button"
+                disabled={isBoxFull}
+                onClick={handleAddCustomBeastBar}
+                className={`text-xs font-black uppercase tracking-wider px-5 py-3 rounded-full transition-colors shrink-0 ${isBoxFull
+                    ? "bg-buttercream/20 text-buttercream/45 cursor-not-allowed"
+                    : "bg-pistachio text-fudge hover:bg-pistachio/90 cursor-pointer"
+                  }`}
+              >
+                + Add Custom Beast Bar
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -206,9 +359,8 @@ export default function BoxBuilder() {
 
         {/* Visual Box Slots Grid */}
         <div
-          className={`grid gap-3 bg-buttercream p-4 rounded-2xl border border-dashed border-fudge/25 ${
-            boxSize === 1 ? "grid-cols-1" : "grid-cols-2"
-          }`}
+          className={`grid gap-3 bg-buttercream p-4 rounded-2xl border border-dashed border-fudge/25 ${boxSize === 1 ? "grid-cols-1" : "grid-cols-2"
+            }`}
         >
           {Array.from({ length: boxSize }).map((_, slotIndex) => {
             const bar = selectedBars[slotIndex];
@@ -235,6 +387,11 @@ export default function BoxBuilder() {
                   <p className="font-rounded font-black text-sm uppercase leading-tight mt-2">
                     {bar.name}
                   </p>
+                  {bar.isCustomizable && (
+                    <p className="text-[10px] text-pistachio leading-snug mt-1">
+                      {bar.tagline}
+                    </p>
+                  )}
                   <p className="text-[11px] text-buttercream/75 mt-1">
                     ${bar.price.toFixed(2)}
                   </p>
@@ -322,15 +479,30 @@ export default function BoxBuilder() {
           </div>
         </div>
 
-        {/* Subtotal & Venmo Payment Panel */}
+                {/* Subtotal & Venmo Payment Panel */}
         <div className="pt-4 border-t border-fudge/10 space-y-4">
-          <div className="flex items-baseline justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-fudge/65">
-              Box Total
-            </span>
-            <span className="font-rounded font-black text-2xl text-fudge">
-              ${subtotal.toFixed(2)}
-            </span>
+          <div className="space-y-1.5">
+            {bundleDiscount > 0 && (
+              <>
+                <div className="flex items-baseline justify-between text-xs text-fudge/65">
+                  <span>Bars Subtotal</span>
+                  <span>${subtotal.toFixed(2)}</span>
+                </div>
+                <div className="flex items-baseline justify-between text-xs font-bold text-fudge bg-pistachio/35 px-2.5 py-1 rounded-md">
+                  <span>{boxSize}-Pack Bundle Savings</span>
+                  <span>-${bundleDiscount.toFixed(2)}</span>
+                </div>
+              </>
+            )}
+
+            <div className="flex items-baseline justify-between pt-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-fudge/65">
+                Box Total
+              </span>
+              <span className="font-rounded font-black text-2xl text-fudge">
+                ${finalTotal.toFixed(2)}
+              </span>
+            </div>
           </div>
 
           {orderSubmitted ? (
@@ -345,7 +517,7 @@ export default function BoxBuilder() {
               </div>
 
               <p className="text-xs text-fudge leading-relaxed">
-                Complete your <strong>${subtotal.toFixed(2)}</strong> payment
+                Complete your <strong>${finalTotal.toFixed(2)}</strong> payment
                 via our <strong>Venmo Business Profile</strong> to lock in your
                 bake slot:
               </p>
@@ -356,7 +528,7 @@ export default function BoxBuilder() {
                 rel="noopener noreferrer"
                 className="block w-full text-center bg-fudge text-buttercream font-black text-xs uppercase tracking-wider py-3.5 rounded-full hover:bg-fudge/90 transition-colors"
               >
-                Pay ${subtotal.toFixed(2)} on Venmo &rarr;
+                Pay ${finalTotal.toFixed(2)} on Venmo &rarr;
               </a>
 
               <div className="bg-white border border-fudge/10 rounded-xl p-3 space-y-2">
@@ -398,7 +570,9 @@ export default function BoxBuilder() {
             </button>
           )}
         </div>
+
       </aside>
     </div>
   );
 }
+
