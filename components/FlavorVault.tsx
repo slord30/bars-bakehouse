@@ -92,7 +92,7 @@ export default function FlavorVault() {
               Stack any two thin-baked cookie or brownie slabs (matching or
               mix-and-match) around a thick, shelf-stable center—choose from{" "}
               <strong className="text-buttercream">
-                Whipped Vanilla-Almond Buttercream, Biscoff Cookie Butter,
+                Whipped Vanilla-Almond Buttercream, Chocolate Fudge, Biscoff Cookie Butter,
                 Peanut Butter Fudge, or Salted Caramel
               </strong>
               .

@@ -295,7 +295,7 @@ export const MENU_BARS: DessertBar[] = [
     weightOz: "7.0 oz",
     tagline: "Two thick cookie or brownie slabs stacked with your choice of shelf-stable filling.",
     tastingNotes:
-      "Build-your-own 2-inch tall dessert sandwich: pick matching or mix-and-match brownie, chocolate chip, or sugar cookie slabs filled with whipped vanilla-almond buttercream, Biscoff cookie butter, peanut butter fudge, or thick salted caramel.",
+      "Build-your-own 2-inch tall dessert sandwich: pick matching or mix-and-match brownie, chocolate chip, or sugar cookie slabs filled with whipped vanilla-almond buttercream, chocolate fudge, Biscoff cookie butter, peanut butter fudge, or thick salted caramel.",
     layers: ["Bottom Cookie/Brownie Slab", "Shelf-Stable Filling + Crunch", "Top Slab & Choc Corner Dip"],
     allergens: ["Dairy", "Eggs", "Gluten", "Peanuts", "Tree Nuts", "Soy"],
     accentColor: "pistachio",
@@ -350,7 +350,7 @@ export const MENU_BARS: DessertBar[] = [
     allergens: ["Dairy", "Gluten", "Soy"],
     accentColor: "buttercream",
   },
-  
+
   // ==========================================
   // PHASE 2: CHILLED PASTRY & CHEESECAKE BARS (COMING SOON)
   // ==========================================
