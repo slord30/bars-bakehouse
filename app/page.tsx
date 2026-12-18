@@ -164,13 +164,50 @@ export default function Home() {
               </article>
             ))}
           </div>
+                    {/* ==========================================
+              THE BEAST BAR HOME PAGE SPOTLIGHT
+          ========================================== */}
+          <div className="bg-fudge text-buttercream rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="bg-pistachio text-fudge text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">
+                  Build-Your-Own Sandwich
+                </span>
+                <span className="text-xs font-bold uppercase tracking-wider text-pistachio">
+                  7.0 oz &bull; $7.50
+                </span>
+              </div>
+
+              <h3 className="font-rounded font-black text-2xl sm:text-3xl uppercase tracking-tight">
+                Meet The Beast Bar
+              </h3>
+
+              <p className="text-xs sm:text-sm text-buttercream/80 leading-relaxed">
+                Stack any two thin-baked cookie or brownie slabs around a thick
+                center of{" "}
+                <strong className="text-buttercream">
+                  Vanilla-Almond Buttercream, Biscoff Cookie Butter, Peanut
+                  Butter Fudge, or Salted Caramel
+                </strong>
+                . Add a custom Beast Bar to any 4-Pack or 6-Pack Drop Box.
+              </p>
+            </div>
+
+            <Link
+              href="/order"
+              className="bg-pistachio text-fudge font-black text-xs uppercase tracking-wider px-7 py-4 rounded-full hover:bg-pistachio/90 transition-colors shrink-0"
+            >
+              Build Your Beast &rarr;
+            </Link>
+          </div>
+
 
           <div className="text-center pt-2">
             <Link
               href="/menu"
               className="inline-block bg-white text-fudge border border-fudge/20 font-bold text-xs uppercase tracking-widest px-8 py-3.5 rounded-full hover:border-fudge transition-colors"
             >
-              View All 23 Flavors &rarr;
+              View All 26 Flavors &rarr;
             </Link>
           </div>
         </div>

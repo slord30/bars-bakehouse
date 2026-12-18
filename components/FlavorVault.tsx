@@ -21,7 +21,7 @@ export default function FlavorVault() {
 
   const filteredBars = MENU_BARS.filter((bar) => {
     if (activeFilter === "All") return true;
-    if (activeFilter === "This Week") return bar.inWeeklyDrop;
+    if (activeFilter === "This Week") return bar.inWeeklyDrop || bar.isCustomizable;
     return bar.category === activeFilter;
   });
 
@@ -187,12 +187,12 @@ export default function FlavorVault() {
                 ))}
               </div>
 
-              {bar.inWeeklyDrop && (
+              {bar.inWeeklyDrop || bar.isCustomizable && (
                 <Link
                   href="/order"
                   className="block w-full text-center bg-fudge text-buttercream text-xs font-bold uppercase tracking-wider py-2.5 rounded-full hover:bg-fudge/85 transition-colors"
                 >
-                  Add to Drop Box
+                  {bar.isCustomizable ? "Customize in Drop Box" : "Add to Drop Box"}
                 </Link>
               )}
             </div>
